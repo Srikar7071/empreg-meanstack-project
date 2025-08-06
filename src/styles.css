@@ -1,1 +1,53 @@
-/* You can add global styles to this file, and also import other style files */
+/* Center all forms and limit width */
+form {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 1rem;
+  box-sizing: border-box;
+}
+
+/* Add a proper wrapper to sections */
+.section {
+  margin-top: 2rem;
+}
+
+/* Fix h3 spacing */
+h3 {
+  margin-top: 1.5rem;
+  margin-bottom: 0.8rem;
+  font-size: 1.2rem;
+}
+
+/* Address and education grid - reusable tweak */
+.grid,
+.education-row {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1rem;
+}
+
+.grid input,
+.grid select,
+.education-row input,
+.education-row select {
+  padding: 0.6rem;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+  font-size: 0.95rem;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Fix submit button center */
+button[type="submit"] {
+  display: block;
+  margin: 1rem auto 0;
+  background-color: #4CAF50;
+  color: white;
+  padding: 0.6rem 1.5rem;
+  border: none;
+  border-radius: 5px;
+  font-size: 1rem;
+  cursor: pointer;
+}

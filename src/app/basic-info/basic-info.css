@@ -1,0 +1,22 @@
+.basic-form {
+  display: grid;
+  grid-template-columns: 0.5fr 0.5fr 0.5fr;
+  gap: 2rem;
+  max-width: 800px;
+  padding: 1rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.full-width {
+  grid-column: span 2;
+}
+
+.gender-options {
+  display: flex;
+  gap: 2rem;
+  margin-top: 0.5rem;
+}

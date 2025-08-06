@@ -1,0 +1,54 @@
+<h3>Education details</h3>
+
+<div [formGroup]="educationForm">
+  <div formArrayName="education">
+    @for (edu of educationArray.controls; let i = $index; track i) {
+      <div [formGroupName]="i" class="education-row">
+
+        <ng-container [ngSwitch]="i">
+
+          <input *ngSwitchCase="0" formControlName="degree" type="text" readonly />
+          <input *ngSwitchCase="1" formControlName="degree" type="text" readonly />
+
+          <select *ngSwitchCase="2" formControlName="degree">
+            <option value="">Select UG Degree</option>
+            @for (deg of uGDegreeCourses; track deg) {
+              <option [value]="deg">{{ deg }}</option>
+            }
+          </select>
+
+          <select *ngSwitchCase="3" formControlName="degree">
+            <option value="">Select PG Degree</option>
+            @for (deg of pgDegreeCourses; track deg) {
+              <option [value]="deg">{{ deg }}</option>
+            }
+          </select>
+
+          <select *ngSwitchDefault formControlName="degree">
+            <option value="">Select Degree</option>
+            @for (deg of uGDegreeCourses; track deg) {
+              <option [value]="deg">{{ deg }}</option>
+            }
+            @for (deg of pgDegreeCourses; track deg) {
+              <option [value]="deg">{{ deg }}</option>
+            }
+          </select>
+
+        </ng-container>
+
+        <select formControlName="year">
+          <option value="">Select Year</option>
+          @for (year of passedYear; track year) {
+            <option [value]="year">{{ year }}</option>
+          }
+        </select>
+
+        <input formControlName="percentage" placeholder="Percentage" type="text" />
+        <input formControlName="institute" placeholder="Institute" type="text" />
+
+      </div>
+    }
+  </div>
+
+  <button type="button" (click)="addEducationRow()">Add Row</button>
+</div>

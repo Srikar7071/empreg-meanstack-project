@@ -1,0 +1,44 @@
+<form [formGroup]="addressForm">
+  <h3>Temporary Address</h3>
+  <div formGroupName="tempAddress" class="grid">
+    <input formControlName="houseNum" placeholder="House Number" />
+    <input formControlName="street" placeholder="Street" />
+    <input formControlName="town" placeholder="Town" />
+    <select formControlName="city">
+    <option value="">Select City</option>
+    @for (city of cities; track city) {
+    <option [value]="city">{{ city }}</option>
+    }
+    </select>
+    <select formControlName="state">
+        <option value="">Select state</option>
+        @for(state of states; track state) {
+            <option [value]="state">{{state}}</option>
+        }
+    </select>
+  </div>
+
+  <h3>Permanent Address</h3>
+  <div formGroupName="permAddress" class="grid">
+    <input formControlName="houseNum" placeholder="House Number" />
+    <input formControlName="street" placeholder="Street" />
+    <input formControlName="town" placeholder="Town" />
+    <select formControlName="city">
+    <option value="">Select City</option>
+    @for (city of cities; track city) {
+    <option [value]="city">{{ city }}</option>
+    }
+    </select>
+    <select formControlName="state">
+        <option value="">Select State</option>
+        @for(state of states; track state){
+            <option [value]="state">{{state}}</option>
+        }
+    </select>
+  </div>
+
+  <div>
+    <label>
+      <input type="checkbox" (change)="copyTempToPerm()" /> Same as Temporary Address </label>
+  </div>
+</form>

@@ -1,0 +1,10 @@
+<span class="tooltip" *ngIf="control && control.invalid && (control.dirty || control.touched)">
+  
+  <span class="tooltiptext">
+    <ng-container *ngIf="control.errors?.['required']">
+      This field is required.
+    </ng-container>
+    <ng-container *ngIf="control.errors?.['email']">
+      Invalid email format.
+    </ng-container>
+ 

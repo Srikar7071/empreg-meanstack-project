@@ -1,0 +1,30 @@
+<h3>Basic Info</h3>
+<form [formGroup]="basicForm" class="basic-form">
+  <div class="form-group">
+    <label for="name">Name</label>
+    <input id="name" type="text" formControlName="name" />
+    <app-form-error [control]="basicForm.get('name')"></app-form-error>
+  </div>
+
+  <div class="form-group">
+    <label for="dob">DOB</label>
+    <input id="dob" type="date" formControlName="dob" />
+    <app-form-error [control]="basicForm.get('dob')"></app-form-error>
+  </div>
+
+  <div class="form-group">
+    <label for="email">Email</label>
+    <input id="email" type="email" formControlName="email" />
+    <app-form-error [control]="basicForm.get('email')"></app-form-error>
+  </div>
+
+  <div class="form-group full-width">
+    <label>Gender</label>
+    <div class="gender-options">
+      <label><input type="radio" formControlName="gender" value="Male" /> Male</label>
+      <label><input type="radio" formControlName="gender" value="Female" /> Female</label>
+      <label><input type="radio" formControlName="gender" value="Other" /> Other</label>
+    </div>
+    <app-form-error [control]="basicForm.get('gender')"></app-form-error>
+  </div>
+</form>
